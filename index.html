@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Your Location...</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #000428, #004e92);
+      color: white;
+      text-align: center;
+    }
+    .loader {
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      border-top: 5px solid #fff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader"></div>
+  <p>Please allow location access…</p>
+
+  <script>
+    const formBaseUrl = "https://docs.google.com/forms/d/1fVRZrzQ_ZjupjNz-JFZfBm8-fza_cwlimKxxYlPKNpc/viewform"; 
+    const entryFieldId = "entry.544326147"; 
+
+    function redirect(lat, lon) {
+      const prefillUrl = `${formBaseUrl}?usp=pp_url&${entryFieldId}=${lat},${lon}`;
+      window.location.href = prefillUrl;
+    }
+
+    function handleError(error) {
+      alert("Unable to get your location. Redirecting to form...");
+      window.location.href = formBaseUrl;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lon = pos.coords.longitude.toFixed(6);
+        redirect(lat, lon);
+      },
+      handleError,
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  </script>
+</body>
+</html>
